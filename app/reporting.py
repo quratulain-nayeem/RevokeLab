@@ -1,6 +1,6 @@
 import os
 
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -9,6 +9,10 @@ from starlette.middleware.sessions import SessionMiddleware
 from . import auth, experiments
 from .database import get_db
 from .models import ExperimentRun
+
+
+router = APIRouter()
+router.include_router(experiments.read_router, prefix="/experiments")
 
 
 def create_app() -> FastAPI:
@@ -28,11 +32,11 @@ def create_app() -> FastAPI:
         max_age=3600,
     )
     app.include_router(auth.router)
-    app.include_router(experiments.read_router, prefix="/experiments")
-    app.add_api_route("/health", health, methods=["GET"])
+    app.include_router(router)
     return app
 
 
+@router.get("/health", tags=["reports"])
 def health(database: Session = Depends(get_db)) -> dict[str, str]:
     try:
         database.execute(select(ExperimentRun.id).limit(1))

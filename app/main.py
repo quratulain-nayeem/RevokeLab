@@ -9,7 +9,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from worker import run_worker
 
-from . import auth, experiments, models, projects, realtime
+from . import auth, experiments, models, projects, realtime, reporting
 from .database import Base, engine
 
 load_dotenv()
@@ -57,6 +57,7 @@ app.include_router(auth.router)
 app.include_router(projects.router)
 app.include_router(experiments.router)
 app.include_router(realtime.router)
+app.include_router(reporting.router, prefix="/reports")
 
 
 @app.get("/", include_in_schema=False)
