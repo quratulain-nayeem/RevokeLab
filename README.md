@@ -72,6 +72,16 @@ Job execution status and security outcome are separate:
 
 A timeout is not proof of successful revocation. A passing result applies to the tested scenario and observation window, not every possible access path.
 
+The experiment response includes a `report` for completed jobs. Its timeline shows revocation, the calculated deadline, recorded evidence, the evidence verdict, and restoration. Execution `status` and the original worker `result` remain available alongside the report.
+
+The report evaluates WebSocket and HTTP evidence separately. A confirmed disclosure requires the exact message code. A passing channel verdict requires a recorded denial and a positive authorized control observation for that message. Missing or insufficient evidence gives an `inconclusive` verdict. The existing worker records WebSocket observations only, so its runs have an inconclusive HTTP verdict and no confirmed authorized control.
+
+Use the same report logic locally with a completed API response or the six archived runs. The command reads the JSON export and prints a summary with the run metadata, timeline, and channel verdicts. It runs offline and omits raw event payloads from the summary.
+
+```powershell
+python -m app.report_saved_runs evidence/samia/experiment-results.json
+```
+
 ## Architecture
 
 ### Current prototype
@@ -274,7 +284,7 @@ Distributed failure scenarios and PHP-target tests will be added alongside their
 
 - **Single-process messaging:** WebSocket state is in memory; broadcasts do not span replicas.
 - **Single experiment worker:** concurrent workers require safe transactional job claiming and coordinated recovery.
-- **Fixed target:** the runner targets project 1 and configured accounts, even though experiment submissions accept a project ID.
+- **Fixed target:** experiment submission and execution support only project 1 and the configured accounts.
 - **Limited observation:** the runner classifies an event by type; exact message-ID matching and a control receiver remain to be added.
 - **Recovery isolation:** interrupted runs may leave membership state changed; restoring a known baseline before each attempt needs strengthening.
 - **Target adapters:** PHP and other external applications need explicit login, revocation, and protected-resource integrations.

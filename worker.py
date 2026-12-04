@@ -4,6 +4,7 @@ import asyncio
 from sqlalchemy import func, select
 
 from app.database import SessionLocal
+from app.experiment_report import DEMO_PROJECT_ID
 from app.models import ExperimentEvent, ExperimentRun, utc_now
 from app.runner import ExperimentExecutionError, execute_experiment
 
@@ -36,6 +37,14 @@ def claim_next_experiment():
         )
 
         if experiment is None:
+            return None
+
+        if experiment.project_id != DEMO_PROJECT_ID:
+            experiment.status = "failed"
+            experiment.error_code = "UNSUPPORTED_EXPERIMENT_PROJECT"
+            experiment.error_detail = "Experiments currently support only the seeded project (ID 1)"
+            experiment.completed_at = utc_now()
+            database.commit()
             return None
 
         was_interrupted = experiment.status == "running"

@@ -1,4 +1,5 @@
 import os
+from contextlib import contextmanager
 
 import pytest
 from fastapi.testclient import TestClient
@@ -14,7 +15,7 @@ os.environ.setdefault(
 from app.auth import hash_password
 from app.database import Base, get_db
 from app.main import app
-from app.models import Membership, Project, User
+from app.models import ExperimentRun, Membership, Project, User, utc_now
 
 
 @pytest.fixture
@@ -238,3 +239,32 @@ def test_experiment_creation_requires_authentication(client: TestClient):
     )
 
     assert response.status_code == 401
+
+
+def test_completed_report_is_available_to_the_run_owner(client: TestClient):
+    open_database = contextmanager(app.dependency_overrides[get_db])
+    with open_database() as database:
+        run = ExperimentRun(
+            owner_id=2,
+            project_id=1,
+            idempotency_key="archived-demo-report",
+            authorization_mode="continuous",
+            status="succeeded",
+            result="pass",
+            started_at=utc_now(),
+            completed_at=utc_now(),
+        )
+        database.add(run)
+        database.commit()
+        run_id = run.id
+
+    login(client, "alice", "alice-test-password")
+    response = client.get(f"/experiments/{run_id}")
+    assert response.status_code == 200
+    result = response.json()
+    assert result["status"] == "succeeded"
+    assert result["result"] == "pass"
+    assert result["report"]["verdict"] == "inconclusive"
+
+    login(client, "bob", "bob-test-password")
+    assert client.get(f"/experiments/{run_id}").status_code == 404

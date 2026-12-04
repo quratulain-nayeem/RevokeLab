@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from .auth import require_user
 from .database import get_db
+from .experiment_report import DEMO_PROJECT_ID, completed_run_report
 from .models import ExperimentRun, User
 from .projects import get_project_or_404, require_project_access
 
@@ -32,7 +33,7 @@ def same_request(
 
 
 def serialize_experiment(experiment: ExperimentRun) -> dict:
-    return {
+    run = {
         "id": experiment.id,
         "project_id": experiment.project_id,
         "authorization_mode": experiment.authorization_mode,
@@ -62,6 +63,8 @@ def serialize_experiment(experiment: ExperimentRun) -> dict:
             for event in experiment.events
         ],
     }
+    run["report"] = completed_run_report(run)
+    return run
 
 
 @router.post("", status_code=202)
@@ -95,6 +98,12 @@ def create_experiment(
                 ),
             )
         return serialize_experiment(existing)
+
+    if payload.project_id != DEMO_PROJECT_ID:
+        raise HTTPException(
+            status_code=422,
+            detail="Experiments currently support only the seeded project (ID 1)",
+        )
 
     experiment = ExperimentRun(
         owner_id=user.id,
