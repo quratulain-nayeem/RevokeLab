@@ -256,6 +256,25 @@ The current worker reads `REVOKELAB_BASE_URL` directly, and the Blueprint does n
 
 This configuration is the cloud baseline. Multi-instance coordination, Redis, the PHP target, and fault injection require additional implementation and deployment configuration. Hosting availability and plan requirements depend on the provider.
 
+### Second instance for reports
+
+Deploy the reporting app as a separate service to read the same completed runs as the main app. It serves login, logout, account information, completed and in-progress run reads, and `/health`. Its health check queries the run table and returns `503` if that query fails.
+
+Use the following start command for the reporting service. The primary service is responsible for creating the database schema.
+
+```text
+uvicorn app.reporting:create_app --factory --host 0.0.0.0 --port $PORT
+```
+
+| Setting | Value |
+|---|---|
+| `DATABASE_URL` | Internal PostgreSQL connection URL for the same database, using a separate account with read access to `users`, `experiment_runs`, and `experiment_events` |
+| `REVOKELAB_REPORT_SESSION_SECRET` | A randomly generated signing secret for the reporting service |
+| `REVOKELAB_INSTANCE_ID` | A label for this instance, such as `reports-cloud-2` |
+| `REVOKELAB_SECURE_COOKIES` | `true` for HTTPS. Use `false` for local HTTP only. |
+
+Verify `/health` and compare the same authorized `GET /experiments/{id}` response on both services. The reporting instance has no experiment queue, project update, or WebSocket endpoints.
+
 ## Persistence and recovery
 
 The database stores users, projects, memberships, messages, experiment runs, and ordered experiment events. Unique constraints support retry-safe message creation and experiment submission; foreign keys preserve relationships.

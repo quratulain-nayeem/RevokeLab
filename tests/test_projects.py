@@ -16,6 +16,7 @@ from app.auth import hash_password
 from app.database import Base, get_db
 from app.main import app
 from app.models import ExperimentRun, Membership, Project, User, utc_now
+from app.reporting import create_app as create_reporting_app
 
 
 @pytest.fixture
@@ -241,7 +242,7 @@ def test_experiment_creation_requires_authentication(client: TestClient):
     assert response.status_code == 401
 
 
-def test_completed_report_is_available_to_the_run_owner(client: TestClient):
+def test_completed_report_is_available_to_the_run_owner(client: TestClient, monkeypatch):
     open_database = contextmanager(app.dependency_overrides[get_db])
     with open_database() as database:
         run = ExperimentRun(
@@ -268,3 +269,38 @@ def test_completed_report_is_available_to_the_run_owner(client: TestClient):
 
     login(client, "bob", "bob-test-password")
     assert client.get(f"/experiments/{run_id}").status_code == 404
+
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("REVOKELAB_REPORT_SESSION_SECRET", "test-report-session-key")
+    monkeypatch.setenv("REVOKELAB_SECURE_COOKIES", "false")
+    monkeypatch.setenv("REVOKELAB_INSTANCE_ID", "reports-test-2")
+    reporting_app = create_reporting_app()
+    reporting_app.dependency_overrides[get_db] = app.dependency_overrides[get_db]
+
+    with TestClient(reporting_app) as reporting:
+        route = f"/experiments/{run_id}"
+        assert reporting.get("/health").json()["instance"] == "reports-test-2"
+        assert reporting.get(route).status_code == 401
+        login(reporting, "alice", "alice-test-password")
+        assert reporting.get(route).json() == result
+        assert reporting.post("/experiments").status_code == 404
+        assert reporting.get("/projects/1").status_code == 404
+        login(reporting, "bob", "bob-test-password")
+        assert reporting.get(route).status_code == 404
+
+
+def test_reporting_health_rejects_database_without_report_schema(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "sqlite://")
+    monkeypatch.setenv("REVOKELAB_REPORT_SESSION_SECRET", "test-report-session-key")
+    reporting_app = create_reporting_app()
+    empty_engine = create_engine("sqlite://")
+    open_session = sessionmaker(bind=empty_engine)
+
+    def empty_database():
+        with open_session() as database:
+            yield database
+
+    reporting_app.dependency_overrides[get_db] = empty_database
+    with TestClient(reporting_app) as reporting:
+        assert reporting.get("/health").status_code == 503
+    empty_engine.dispose()

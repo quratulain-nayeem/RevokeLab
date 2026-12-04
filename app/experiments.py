@@ -13,6 +13,7 @@ from .models import ExperimentRun, User
 from .projects import get_project_or_404, require_project_access
 
 router = APIRouter(prefix="/experiments", tags=["experiments"])
+read_router = APIRouter(tags=["experiments"])
 
 
 class ExperimentCreate(BaseModel):
@@ -137,7 +138,7 @@ def create_experiment(
     return serialize_experiment(experiment)
 
 
-@router.get("/{experiment_id}")
+@read_router.get("/{experiment_id}")
 def read_experiment(
     experiment_id: int,
     user: User = Depends(require_user),
@@ -152,3 +153,6 @@ def read_experiment(
         raise HTTPException(status_code=404, detail="Experiment not found")
 
     return serialize_experiment(experiment)
+
+
+router.include_router(read_router)
