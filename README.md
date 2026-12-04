@@ -2,7 +2,7 @@
 
 **Verify that revoked access actually stops.**
 
-RevokeLab is an automated access-revocation testing project for cloud-hosted applications. It investigates whether removed collaborators or compromised accounts can continue accessing protected information through existing sessions, HTTP endpoints, or realtime connections.
+RevokeLab is an automated access-revocation testing project for cloud-hosted applications. It investigates whether removed collaborators or compromised accounts can continue accessing protected information through  existing sessions, HTTP endpoints, or realtime connections.
 
 The current prototype demonstrates WebSocket revocation failures and records experiment outcomes with an evidence timeline. The expanded design adds distributed cloud experiments, Redis coordination, authorized control users, and a PHP application target for session and permission-revocation testing.
 
