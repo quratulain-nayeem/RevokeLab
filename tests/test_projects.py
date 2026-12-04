@@ -259,6 +259,10 @@ def test_completed_report_is_available_to_the_run_owner(client: TestClient, monk
         database.commit()
         run_id = run.id
 
+    report_route = f"/reports/experiments/{run_id}"
+    assert client.get(report_route).status_code == 401
+    assert client.get("/reports/health").status_code == 200
+
     login(client, "alice", "alice-test-password")
     response = client.get(f"/experiments/{run_id}")
     assert response.status_code == 200
@@ -266,9 +270,12 @@ def test_completed_report_is_available_to_the_run_owner(client: TestClient, monk
     assert result["status"] == "succeeded"
     assert result["result"] == "pass"
     assert result["report"]["verdict"] == "inconclusive"
+    assert client.get(report_route).json() == result
+    assert client.post("/reports/experiments").status_code == 404
 
     login(client, "bob", "bob-test-password")
     assert client.get(f"/experiments/{run_id}").status_code == 404
+    assert client.get(report_route).status_code == 404
 
     monkeypatch.setenv("DATABASE_URL", "sqlite://")
     monkeypatch.setenv("REVOKELAB_REPORT_SESSION_SECRET", "test-report-session-key")
