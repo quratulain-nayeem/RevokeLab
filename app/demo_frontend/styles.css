@@ -24,7 +24,7 @@ a { color: var(--accent); text-underline-offset: 0.22em; }
 button, input, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { opacity: 0.6; cursor: default; }
-.wrap { width: min(100% - 2.5rem, 69rem); margin-inline: auto; }
+.wrap { width: min(100% - clamp(1.5rem, 4vw, 5rem), 100rem); margin-inline: auto; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .nav { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; min-height: 4.25rem; }
 .brand { font-size: 1.2rem; font-weight: 750; text-decoration: none; color: var(--ink); }
@@ -33,11 +33,11 @@ button:disabled { opacity: 0.6; cursor: default; }
 .nav-links a:hover { text-decoration: underline; }
 .skip-link { position: absolute; padding: 0.6rem; background: var(--surface); transform: translateY(-120%); }
 .skip-link:focus { transform: none; }
-.intro { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1.8rem; }
+.intro { padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.4rem; }
 .eyebrow { margin: 0 0 0.45rem; font-size: 0.79rem; font-weight: 750; color: var(--accent); letter-spacing: 0.035em; }
 h1, h2, h3, p { margin-top: 0; }
 h1, h2, h3 { line-height: 1.15; }
-h1 { font-size: clamp(2.35rem, 6vw, 4.25rem); letter-spacing: -0.055em; max-width: 15ch; margin-bottom: 0.9rem; }
+h1 { font-size: clamp(2rem, 4.3vw, 4.25rem); letter-spacing: -0.055em; max-width: 23ch; margin-bottom: 0.8rem; }
 h2 { font-size: clamp(1.42rem, 3vw, 2.1rem); letter-spacing: -0.028em; margin-bottom: 0.75rem; }
 h3 { font-size: 1.18rem; margin-bottom: 0.75rem; }
 .intro-text, .section-copy { color: var(--muted); max-width: 62ch; margin-bottom: 0; }
@@ -61,11 +61,11 @@ h3 { font-size: 1.18rem; margin-bottom: 0.75rem; }
 .secondary { color: var(--accent); background: var(--surface); }
 .secondary:hover:not(:disabled) { background: var(--hint); }
 .note { margin: 0.65rem 0 0; }
-.section, .outcome { margin-top: clamp(2.6rem, 6vw, 4.6rem); }
+.section, .outcome { margin-top: clamp(2rem, 4vw, 3.5rem); }
 .outcome { margin-top: 1.9rem; padding: clamp(1rem, 3vw, 1.6rem); background: var(--hint); border-radius: 1rem; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 0.65rem; }
-label { display: grid; gap: 0.35rem; font-size: 0.88rem; font-weight: 650; }
-select, input { background: var(--surface); padding: 0.52rem 0.66rem; border: 1px solid var(--control-line); color: var(--ink); border-radius: 0.45rem; max-width: 100%; }
+label { display: grid; min-width: 0; gap: 0.35rem; font-size: 0.88rem; font-weight: 650; }
+select, input { background: var(--surface); padding: 0.52rem 0.66rem; border: 1px solid var(--control-line); color: var(--ink); border-radius: 0.45rem; min-width: 0; max-width: 100%; }
 .comparison { display: grid; align-content: start; gap: 0.45rem; }
 .comparison h3, .comparison p { margin-bottom: 0; }
 .comparison .badge { justify-self: start; margin-top: 0.2rem; }
@@ -97,10 +97,23 @@ details summary { cursor: pointer; font-weight: 700; }
 #signed-in .actions { align-items: center; margin-top: 0.7rem; }
 #account-label { margin: 0; }
 .footer { padding-block: 2.4rem 1.5rem; color: var(--muted); font-size: 0.88rem; }
-@media (max-width: 40rem) {
-  .views, .report-verdicts { grid-template-columns: 1fr; }
-  .nav { min-height: 3.65rem; gap: 0.4rem; }
+@media (min-width: 64rem) {
+  .intro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: end; column-gap: 2rem; }
+  .intro .eyebrow { grid-column: 1 / -1; }
+  .intro h1, .intro-text { margin-bottom: 0; }
+  .timeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .timeline li { margin: 0; padding: 0.7rem 0.8rem 0.4rem 0; border-left: 0; border-top: 1px solid var(--line); }
+  .timeline li::before { top: -0.3rem; left: 0; }
+}
+@media (max-width: 43rem) {
+  .views { grid-template-columns: 1fr; }
+  .nav { min-height: 3.65rem; gap: 0.4rem 0.75rem; flex-wrap: wrap; padding-block: 0.55rem; }
+  .nav-links { flex-wrap: wrap; }
   .nav-links a { font-size: 0.79rem; }
-  .wrap { width: min(100% - 1.5rem, 69rem); }
   .member { flex-wrap: wrap; }
+}
+@media (max-width: 28rem) {
+  .report-verdicts, .report dl { grid-template-columns: 1fr; }
+  .report dd { margin-bottom: 0.4rem; }
+  .inline-form label { flex-basis: 100%; }
 }
