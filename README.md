@@ -260,6 +260,8 @@ This configuration is the cloud baseline. Multi-instance coordination, Redis, th
 
 Use `/reports/experiments/{id}` to read a run on the existing Render app. Sign in through the main service's `/auth/login` and use the same session. `/reports/health` checks that the experiment table is reachable. Both paths are available with the current start command and database configuration.
 
+Open `/demo/` for the public interactive replay. It compares the six archived WebSocket runs, shows the separately recorded manual HTTP check, and exposes report summaries without raw event payloads. The live connection button checks `/reports/health`. Account holders can open their existing live reports from the same page.
+
 ### Optional standalone reporting service
 
 Deploy the reporting app as a separate service to read the same completed runs as the main app. It serves login, logout, account information, completed and in-progress run reads, and `/health`. Its health check queries the run table and returns `503` if that query fails.

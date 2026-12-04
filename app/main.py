@@ -5,11 +5,12 @@ from contextlib import asynccontextmanager, suppress
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from worker import run_worker
 
-from . import auth, experiments, models, projects, realtime, reporting
+from . import auth, demo, experiments, models, projects, realtime, reporting
 from .database import Base, engine
 
 load_dotenv()
@@ -58,6 +59,8 @@ app.include_router(projects.router)
 app.include_router(experiments.router)
 app.include_router(realtime.router)
 app.include_router(reporting.router, prefix="/reports")
+app.include_router(demo.router)
+app.mount("/demo", StaticFiles(directory=demo.DEMO_DIRECTORY, html=True), name="demo")
 
 
 @app.get("/", include_in_schema=False)
