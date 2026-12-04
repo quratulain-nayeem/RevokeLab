@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RevokeLab | Access removal demo</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo">Skip to the demo</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Page sections">
+      <a class="brand" href="#demo">RevokeLab</a>
+      <div class="nav-links">
+        <a href="#demo">Try the demo</a>
+        <a href="#evidence">Evidence</a>
+        <a href="#team">For teams</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section id="demo" aria-labelledby="demo-title" class="intro">
+      <p class="eyebrow">Interactive replay · Project Red</p>
+      <h1 id="demo-title">What happens when you remove someone’s access?</h1>
+      <p class="intro-text">You’re the project admin. Alice has a private project open. Remove her access and see what she can still open or receive.</p>
+    </section>
+
+    <section class="simulator" aria-label="Access removal simulator">
+      <div class="views">
+        <section class="panel">
+          <p class="eyebrow">Your view</p>
+          <h2>Manage Project Red</h2>
+          <div class="member">
+            <span class="avatar" aria-hidden="true">A</span>
+            <div class="member-name"><strong>Alice</strong><span>Project member</span></div>
+            <span id="membership" class="badge">Has access</span>
+          </div>
+          <div class="actions">
+            <button id="remove" type="button" class="primary" disabled>Remove Alice’s access</button>
+            <button id="reset" type="button" class="secondary" hidden>Start again</button>
+          </div>
+          <p id="demo-status" class="note" role="status">Loading the recorded runs…</p>
+        </section>
+
+        <section class="panel" aria-labelledby="alice-title">
+          <p class="eyebrow">Alice’s view</p>
+          <h2 id="alice-title">Private project</h2>
+          <div id="project-preview" class="private-card">
+            <strong>Project Red</strong>
+            <p>Team meeting at 3 PM.</p>
+            <span class="note">Illustrative project content</span>
+          </div>
+          <div id="access-denied" class="private-card denied" hidden>
+            <strong>Project access denied</strong> <span class="badge good">Blocked</span>
+            <p>Alice can no longer open the private project.</p>
+            <span class="note">Observed in a separate manual HTTP check.</span>
+          </div>
+          <p class="note">Removing access cannot erase information Alice already saw or saved.</p>
+        </section>
+      </div>
+
+      <section id="replay-result" class="outcome" aria-labelledby="outcome-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recorded experiment</p>
+            <h2 id="outcome-title" tabindex="-1">Did Alice still receive new updates?</h2>
+          </div>
+          <label for="cutoff">Allowed time after removal
+            <select id="cutoff"></select>
+          </label>
+        </div>
+        <div id="comparisons" class="views"></div>
+        <p class="note">Each outcome comes from a saved run. The project-opening check above was recorded separately and doesn’t count as paired HTTP evidence for these runs.</p>
+        <a href="#evidence" class="text-link">See the evidence →</a>
+      </section>
+    </section>
+
+    <section id="evidence" class="section" aria-labelledby="evidence-title">
+      <p class="eyebrow">What was observed</p>
+      <h2 id="evidence-title">Follow the evidence</h2>
+      <p class="section-copy">A run can finish successfully and still find an access problem. Pick a saved run to see the difference.</p>
+      <div class="panel report-panel">
+        <label for="saved-run">Saved run
+          <select id="saved-run" disabled></select>
+        </label>
+        <p id="evidence-status" class="note" role="status"></p>
+        <div id="saved-report"></div>
+      </div>
+    </section>
+
+    <section id="team" class="section" aria-labelledby="team-title">
+      <p class="eyebrow">For organizations</p>
+      <h2 id="team-title">Verify that offboarding actually worked</h2>
+      <p class="section-copy">RevokeLab helps a team review whether a removed member can reopen a protected project or still receive private updates on a connection they already had.</p>
+      <div class="views">
+        <article class="panel">
+          <h3>What teams can review</h3>
+          <ul class="feature-list">
+            <li><strong>Access checks</strong><span>Review project permissions and the behavior of already-open connections separately.</span></li>
+            <li><strong>Experiment jobs</strong><span>Track completion, attempts, and the time allowed for access removal.</span></li>
+            <li><strong>Evidence and verdicts</strong><span>See which private update was observed, when it arrived, and whether there is enough evidence to reach a conclusion.</span></li>
+          </ul>
+        </article>
+        <article class="panel cloud" aria-labelledby="cloud-title">
+          <h3 id="cloud-title">Live cloud status</h3>
+          <p class="cloud-path">Render app <span aria-hidden="true">→</span> PostgreSQL <span aria-hidden="true">→</span> Report API</p>
+          <p id="cloud-status" class="note" role="status">Check whether the hosted reporting service can reach its database.</p>
+          <button id="check-cloud" type="button" class="secondary">Check live connection</button>
+          <p class="note">The demo runs on one Render instance. Multi-instance Redis and failure experiments are planned.</p>
+        </article>
+      </div>
+      <details class="panel live-panel">
+        <summary>Open a live report with a RevokeLab account</summary>
+        <p class="note">Sign in with your existing account and enter the ID of a run you can access. The public replay above works without an account.</p>
+        <form id="login-form" class="inline-form" method="post" action="/auth/login" autocomplete="on">
+          <label for="username">Username<input id="username" name="username" autocomplete="username" required></label>
+          <label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+          <button type="submit" class="secondary">Sign in</button>
+        </form>
+        <div id="signed-in" hidden>
+          <div class="actions">
+            <p id="account-label"></p>
+            <button id="logout" class="secondary" type="button">Sign out</button>
+          </div>
+          <form id="report-form" class="inline-form">
+            <label for="report-id">Run ID<input id="report-id" type="number" min="1" step="1" required></label>
+            <button type="submit" class="secondary">Open report</button>
+          </form>
+        </div>
+        <p id="live-status" class="note" role="status"></p>
+        <div id="live-report"></div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap footer">RevokeLab · Access removal verification</footer>
+</body>
+</html>

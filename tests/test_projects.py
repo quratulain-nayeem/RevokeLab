@@ -311,3 +311,16 @@ def test_reporting_health_rejects_database_without_report_schema(monkeypatch):
     with TestClient(reporting_app) as reporting:
         assert reporting.get("/health").status_code == 503
     empty_engine.dispose()
+
+
+def test_public_demo_exposes_archived_summaries_without_raw_events(client: TestClient):
+    page = client.get("/demo/")
+    assert page.status_code == 200
+    assert "Remove Alice’s access" in page.text
+    assert client.get("/demo/demo.js").status_code == 200
+
+    runs = client.get("/demo/evidence").json()
+    assert len(runs) == 6
+    assert {run["cutoff_seconds"] for run in runs} == {1, 5, 10}
+    assert all("events" not in run for run in runs)
+    assert all(run["report"]["http"]["verdict"] == "inconclusive" for run in runs)
