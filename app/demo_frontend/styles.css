@@ -4,13 +4,13 @@
   --muted: #5c5140;
   --line: #b7a98a;
   --surface: #fffaf1;
-  --canvas: #e8dfc5;
+  --canvas: #f4e5e8;
   --accent: var(--ink);
   --accent-dark: #3d3429;
   --good: #4e4d25;
   --good-bg: #e7e8cf;
-  --bad: #582124;
-  --bad-bg: #f4e0df;
+  --bad: #9d292b;
+  --bad-bg: #fde1e0;
   --hint: #f1e9d6;
   --control-line: #847759;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
