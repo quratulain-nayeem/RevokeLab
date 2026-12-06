@@ -76,7 +76,8 @@ select, input { background: var(--surface); padding: 0.52rem 0.66rem; border: 1p
 .report-heading { display: flex; flex-wrap: wrap; gap: 0.4rem 0.7rem; align-items: baseline; }
 .report-heading h3 { margin: 0; }
 .report-verdicts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin-block: 0.85rem; }
-.report-verdicts p { margin: 0; padding: 0.7rem; background: var(--hint); border-radius: 0.6rem; }
+.channel-summary { padding: 0.7rem; background: var(--hint); border-radius: 0.6rem; }
+.channel-summary strong { display: block; }
 .report-verdicts .badge { display: inline-block; margin-top: 0.3rem; }
 .timeline { padding: 0; list-style: none; margin: 1rem 0; }
 .timeline li { position: relative; padding: 0.35rem 0 0.65rem 1.2rem; border-left: 1px solid var(--line); margin-left: 0.33rem; }
