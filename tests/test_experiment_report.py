@@ -28,10 +28,14 @@ def test_reports_saved_runs_without_inventing_http_or_control_evidence(recorded_
         ]
         assert report["timeline"][-1]["recorded"] is True
         assert report["http"]["verdict"] == "inconclusive"
+        assert report["http"]["reason"] == "check not recorded"
         expected = "fail" if run["result"] == "fail" else "inconclusive"
         assert report["websocket"]["verdict"] == expected
         assert report["websocket"]["control_confirmed"] is False
         assert report["verdict"] == expected
+        reason = "authorized comparison missing" if expected == "inconclusive" else None
+        assert report["websocket"]["reason"] == reason
+        assert report["timeline"][3]["reason"] == report["reason"]
 
 
 def test_mismatched_receipt_is_inconclusive(recorded_runs):
@@ -41,7 +45,9 @@ def test_mismatched_receipt_is_inconclusive(recorded_runs):
     detail["message"]["message_code"] = "OTHER-MESSAGE"
     event["detail"] = json.dumps(detail)
 
-    assert completed_run_report(run)["websocket"]["verdict"] == "inconclusive"
+    websocket = completed_run_report(run)["websocket"]
+    assert websocket["verdict"] == "inconclusive"
+    assert websocket["reason"] == "response did not match the test update"
 
 
 def test_recorded_controls_support_independent_channel_passes(recorded_runs):
@@ -68,6 +74,7 @@ def test_recorded_controls_support_independent_channel_passes(recorded_runs):
     assert report["websocket"]["verdict"] == "pass"
     assert report["http"]["verdict"] == "pass"
     assert report["verdict"] == "pass"
+    assert report["reason"] is None
 
 
 def test_old_attempts_and_unsupported_projects_do_not_supply_evidence(recorded_runs):
