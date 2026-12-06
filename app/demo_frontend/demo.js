@@ -15,6 +15,8 @@ const steps = {
 const verdictLabels = { fail: "Failed", pass: "Passed", inconclusive: "Inconclusive" };
 const jobLabels = { queued: "Queued", running: "Running", succeeded: "Completed", failed: "Execution failed" };
 let archivedRuns = [];
+let cutoff = 5;
+let replayTimer;
 
 function verdictText(verdict, reason) {
   const label = verdictLabels[verdict] ?? "Unavailable";
@@ -85,11 +87,11 @@ async function getJSON(url, options = {}) {
 }
 
 function refreshComparison() {
-  const cutoff = Number(find("#cutoff").value);
   const matches = archivedRuns.filter((run) => run.cutoff_seconds === cutoff);
   const cards = matches.map((run) => {
     const card = element("article", undefined, "panel comparison");
     const observation = channelObservation(run.report.websocket, "websocket");
+    if (observation.tone) card.classList.add("comparison-" + observation.tone);
     card.append(
       element("h3", descriptions[run.authorization_mode]),
       observationBadge(observation),
@@ -109,19 +111,27 @@ function refreshComparison() {
 }
 
 function showReplay(removed) {
+  clearTimeout(replayTimer);
   const membership = find("#membership");
   membership.textContent = removed ? "Removed" : "Has access";
   find("#project-preview").hidden = removed;
   find("#access-denied").hidden = !removed;
-  find("#replay-result").hidden = !removed;
+  find("#replay-result").hidden = true;
+  const progress = find("#replay-progress");
+  progress.hidden = !removed;
   find("#remove").disabled = removed || archivedRuns.length === 0;
   find("#reset").hidden = !removed;
   find("#demo-status").textContent = removed
     ? "Alice was removed in the recorded experiment."
     : "Your click replays a saved experiment.";
   if (removed) {
-    refreshComparison();
-    find("#outcome-title").focus();
+    find("#replay-deadline").textContent = cutoff + "s deadline";
+    replayTimer = setTimeout(() => {
+      progress.hidden = true;
+      refreshComparison();
+      find("#replay-result").hidden = false;
+      find("#outcome-title").focus();
+    }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 850);
   } else {
     find("#remove").focus();
   }
@@ -215,9 +225,22 @@ async function loadArchive() {
     archivedRuns = await getJSON("./evidence");
     if (archivedRuns.length === 0) throw new Error("Empty archive");
     const cutoffs = [...new Set(archivedRuns.map((run) => run.cutoff_seconds))].sort((a, b) => a - b);
-    const cutoffOptions = cutoffs.map((seconds) => new Option(seconds + (seconds === 1 ? " second" : " seconds"), seconds));
-    find("#cutoff").replaceChildren(...cutoffOptions);
-    if (cutoffs.includes(5)) find("#cutoff").value = "5";
+    cutoff = cutoffs.includes(5) ? 5 : cutoffs[0];
+    const cutoffButtons = cutoffs.map((seconds) => {
+      const button = element("button", seconds + "s", "cutoff-button");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(seconds === cutoff));
+      button.addEventListener("click", () => {
+        cutoff = seconds;
+        for (const option of find("#cutoff").querySelectorAll("button")) {
+          option.setAttribute("aria-pressed", String(option === button));
+        }
+        if (!find("#replay-result").hidden) refreshComparison();
+        find("#replay-deadline").textContent = cutoff + "s deadline";
+      });
+      return button;
+    });
+    find("#cutoff").replaceChildren(element("span", "Allowed time"), ...cutoffButtons);
     const runOptions = archivedRuns.map((run) => new Option(
       run.id + " · " + descriptions[run.authorization_mode] + " · " + run.cutoff_seconds + "s",
       run.id,
@@ -329,7 +352,6 @@ async function loadLiveReport(event) {
 
 find("#remove").addEventListener("click", () => showReplay(true));
 find("#reset").addEventListener("click", () => showReplay(false));
-find("#cutoff").addEventListener("change", refreshComparison);
 find("#saved-run").addEventListener("change", refreshSavedReport);
 find("#check-cloud").addEventListener("click", checkCloud);
 find("#login-form").addEventListener("submit", signIn);
