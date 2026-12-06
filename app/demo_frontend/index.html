@@ -1,171 +1,318 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RevokeLab | Access removal demo</title>
-  <link rel="stylesheet" href="./styles.css?v=replay-redesign">
-  <script src="./demo.js?v=replay-redesign" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevokeLab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="./styles.css">
+<script src="./demo.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#demo">Skip to the demo</a>
-  <header class="site-header">
-    <nav class="wrap nav" aria-label="Page sections">
-      <a class="brand" href="#demo"><span class="brand-mark" aria-hidden="true">×</span>RevokeLab</a>
-      <div class="nav-links">
-        <a href="#replay">Try the demo</a>
-        <a href="#evidence">Evidence</a>
-        <a href="#how">How it works</a>
-        <a href="#team">For teams</a>
-      </div>
-    </nav>
-  </header>
+<div style="background: #ECD8D6; color: #191715; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow-x: hidden">
 
-  <main class="wrap">
-    <section id="demo" aria-labelledby="demo-title" class="intro">
-      <div class="intro-copy">
-        <p class="eyebrow">Access revocation testing</p>
-        <h1 id="demo-title">What happens when you remove <em>someone’s access?</em></h1>
-        <p class="intro-text">Take the admin seat. Remove Alice from Project Red and replay what she could still open or receive.</p>
-        <div class="actions intro-actions">
-          <a class="primary" href="#replay">Try the replay <span aria-hidden="true">↘</span></a>
-          <a class="secondary" href="#how">How it works</a>
-        </div>
-      </div>
-      <div class="access-art" aria-hidden="true">
-        <div class="access-stack">
-          <div class="access-layer layer-back"><span>Membership</span><strong>Access removed</strong></div>
-          <div class="access-layer layer-middle"><span>New request</span><strong>Project access</strong></div>
-          <div class="access-layer layer-front"><span>Open connection</span><strong>Live updates</strong><i></i></div>
-        </div>
-      </div>
-    </section>
+<header style="background: #FBF6EE; border-bottom: 1px solid #D4BDB9">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
+<svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" stroke="#191715" stroke-width="2"></rect><path d="M9 9l10 10M19 9L9 19" stroke="#7A1714" stroke-width="2.4" stroke-linecap="round"></path></svg>
+<span style="font-family: Fraunces, serif; font-size: 22px; font-weight: 700">RevokeLab</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+<a href="#replay" style="padding: 12px 14px; font-size: 14px; text-decoration: none">Try the demo</a>
+<a href="#evidence" style="padding: 12px 14px; font-size: 14px; text-decoration: none">Evidence</a>
+<a href="#gaps" style="padding: 12px 14px; font-size: 14px; text-decoration: none">Where access hides</a>
+<a href="#how" style="padding: 12px 14px; font-size: 14px; text-decoration: none">How it works</a>
+<a href="#report" style="padding: 11px 18px; font-size: 14px; font-weight: 600; text-decoration: none; background: #2C0708; color: #FBF6EE; border-radius: 999px">Sign in</a>
+</div>
+</nav>
+</header>
 
-    <section id="replay" class="simulator" aria-labelledby="replay-title">
-      <div class="section-heading replay-heading">
-        <div>
-          <p class="eyebrow">Project Red · Interactive replay</p>
-          <h2 id="replay-title">Remove Alice and compare the results</h2>
-        </div>
-        <div id="cutoff" class="cutoffs" role="group" aria-label="Allowed time after removal"></div>
-      </div>
-      <div class="views">
-        <section class="panel actor-panel">
-          <p class="eyebrow">Your view</p>
-          <h2>Manage Project Red</h2>
-          <div class="member">
-            <span class="avatar" aria-hidden="true">A</span>
-            <div class="member-name"><strong>Alice</strong><span>Project member</span></div>
-            <span id="membership" class="badge">Has access</span>
-          </div>
-          <div class="actions">
-            <button id="remove" type="button" class="primary" disabled>Remove Alice’s access</button>
-            <button id="reset" type="button" class="secondary" hidden>Start again</button>
-          </div>
-          <p id="demo-status" class="note" role="status">Loading the recorded runs…</p>
-        </section>
+<main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
 
-        <section class="panel actor-panel" aria-labelledby="alice-title">
-          <p class="eyebrow">Alice’s view</p>
-          <h2 id="alice-title">Private project</h2>
-          <div id="project-preview" class="private-card">
-            <strong>Project Red</strong>
-            <p>Team meeting at 3 PM.</p>
-            <span class="note">Illustrative project content</span>
-          </div>
-          <div id="access-denied" class="private-card denied" hidden>
-            <strong>Project access denied</strong> <span class="badge good">Blocked</span>
-            <p>Alice can no longer open the private project.</p>
-            <span class="note">Observed in a separate manual HTTP check.</span>
-          </div>
-          <p class="note">Removing access cannot erase information Alice already saw or saved.</p>
-        </section>
-      </div>
+<!-- HERO -->
+<section style="padding: 48px 0 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
+<div style="flex: 1 1 500px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7A1714">Access-revocation testing for SaaS teams</p>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 60px; line-height: 1.02; letter-spacing: -0.02em">What happens when you remove someone's access?</h1>
+<p style="margin: 0; max-width: 500px; font-size: 18px; line-height: 1.55; color: #4A3F38">RevokeLab tests whether removed users can reopen a project or still receive updates, and backs each result with evidence.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="#replay" style="padding: 14px 22px; border-radius: 12px; background: #7A1714; color: #FBF6EE; text-decoration: none; font-weight: 600; box-shadow: 5px 5px 0 #2C0708">Try the demo</a>
+<a href="#how" style="padding: 14px 22px; border-radius: 12px; border: 1.5px solid #191715; text-decoration: none; font-weight: 600">How it works</a>
+</div>
+</div>
+<div style="flex: 1 1 400px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div class="hero-figure" style="height: 420px; width: 100%; display: flex; justify-content: center; align-items: center; perspective: 1400px">
+<div class="float" style="display: flex; align-items: center; justify-content: center">
+<div class="stack" tabindex="0" role="img" aria-label="Example: removal takes effect at the database and HTTP API while a cache and an open connection still show access" style="position: relative; width: 240px; height: 240px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg)">
+<template data-list="layers" data-item="l">
+<div class="plate" data-bind-style="l.style">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase">{{l.name}}</span>
+<span style="font-family: Fraunces, serif; font-size: 20px; font-weight: 700">{{l.state}}</span>
+</div>
+</template>
+</div>
+</div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #4A3F38">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #6E6C37"></span>Access stopped</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 3px; background: #7A1714"></span>Access still flowing</span>
+</div>
+</div>
+</section>
 
-      <div id="replay-progress" class="replay-progress" hidden>
-        <p>Replaying the saved result <span id="replay-deadline"></span></p>
-        <div class="replay-track" aria-hidden="true"><span></span></div>
-      </div>
+<!-- REPLAY -->
+<section id="replay" style="padding: 40px 0 56px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<!-- Admin -->
+<div style="flex: 1 1 380px; border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; color: #4A3F38">Your view</span>
+<h2 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">Manage Project Red</h2>
+<div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #F1E8D5; border: 1px solid #D8C9A8">
+<div style="width: 38px; height: 38px; border-radius: 50%; background: #FBF6EE; display: flex; align-items: center; justify-content: center; font-weight: 600">A</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600">Alice</span><span style="font-size: 13px; color: #4A3F38">Project member</span></div>
+<span data-bind-style="badgeStyle">{{badge}}</span>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" disabled data-disabled="removeDisabled" data-click="remove" data-bind-style="removeStyle">{{removeLabel}}</button>
+<button data-click="reset" style="padding: 12px 18px; min-height: 44px; border-radius: 10px; background: #FBF6EE; color: #191715; border: 1.5px solid #191715; font-size: 15px; font-weight: 600">Start again</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; min-height: 84px">
+<template data-list="adminFeed" data-item="e">
+<div style="display: flex; gap: 10px; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; color: #4A3F38; min-width: 58px">{{e.at}}</span><span>{{e.text}}</span></div>
+</template>
+</div>
+</div>
 
-      <section id="replay-result" class="outcome" aria-labelledby="outcome-title" hidden>
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Recorded experiment</p>
-            <h2 id="outcome-title" tabindex="-1">Did Alice still receive new updates?</h2>
-          </div>
-        </div>
-        <div id="comparisons" class="views"></div>
-        <p class="note">Each outcome comes from a saved run. The project-opening check above was recorded separately and doesn’t count as paired HTTP evidence for these runs.</p>
-        <a href="#evidence" class="text-link">See the evidence →</a>
-      </section>
-    </section>
+<!-- User -->
+<div style="flex: 1 1 380px; position: relative; border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #4A3F38">Alice's view</span>
+<h2 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">Private project</h2>
+<div style="display: flex; flex-direction: column; gap: 10px; min-height: 150px">
+<template data-list="userFeed" data-item="m">
+<div data-bind-style="m.style">
+<div style="display: flex; justify-content: space-between; gap: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 12px"><span data-bind-style="m.tagStyle">{{m.tag}}</span><span style="color: #4A3F38">{{m.at}}</span></div>
+<span style="font-size: 15px">{{m.text}}</span>
+</div>
+</template>
+</div>
+<template data-if="showHttp">
+<div style="padding: 14px 16px; border-radius: 12px; background: #E7E6CC; border: 1px solid #A9A672; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 10px; align-items: baseline"><span style="font-weight: 600">Project access denied</span><span style="font-size: 12px; font-weight: 600; color: #4F4D1F">Blocked</span></div>
+<span style="font-size: 14px">Alice can no longer open the private project.</span>
+<span style="font-size: 12px; color: #4A3F38">Separate manual HTTP example.</span>
+</div>
+</template>
+<span style="font-size: 12px; color: #4A3F38">Removing access cannot erase information already seen or saved.</span>
+<template data-if="showStamp">
+<div data-bind-style="stampStyle">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.16em">WEBSOCKET VERDICT</span>
+<span style="font-family: Fraunces, serif; font-size: 30px; font-weight: 700; letter-spacing: 0.04em">{{verdict}}</span>
+</div>
+</template>
+</div>
+</div>
 
-    <section id="how" class="section" aria-labelledby="how-title">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-title">One removal, two places to check</h2>
-      <div class="views check-paths">
-        <details class="panel" name="access-path"><summary>Can Alice reopen the project?</summary><p>A fresh HTTP request lets the app recheck Alice’s membership. The demo shows this result from a separate manual check.</p></details>
-        <details class="panel" name="access-path"><summary>Can Alice still receive updates?</summary><p>The archived runs compare permissions checked at connection time with permissions checked before each update. The report looks for the exact test message or a denial response.</p></details>
-      </div>
-    </section>
+<!-- Recorded experiment -->
+<div style="border-radius: 18px; background: #F1E8D5; border: 1px solid #D8C9A8; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13px; font-weight: 600; color: #4A3F38">Recorded experiment</span>
+<h2 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em">Did Alice still receive new updates?</h2>
+</div>
+<div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
+<span style="font-size: 13px; font-weight: 600; margin-right: 4px">Allowed time after removal</span>
+<template data-list="deadlines" data-item="d">
+<button data-click="d.pick" data-bind-aria-pressed="d.on" data-bind-style="d.style">{{d.label}}</button>
+</template>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px">
+<template data-list="strategies" data-item="s">
+<div class="tilt" data-card-click="s.pick" data-bind-style="s.cardStyle">
+<span style="font-size: 18px; font-weight: 600">{{s.title}}</span>
+<span data-bind-style="s.chipStyle">{{s.chip}}</span>
+<span style="font-size: 15px; line-height: 1.5">{{s.body}}</span>
+<button data-click="s.pick" data-bind-aria-pressed="s.on" data-bind-style="s.btnStyle">{{s.btn}}</button>
+</div>
+</template>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding-top: 6px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<span>Clock <strong style="font-size: 16px">{{clock}}</strong></span>
+<span style="color: #4A3F38" role="status">{{reason}}</span>
+</div>
+<div style="position: relative; height: 40px">
+<div style="position: absolute; left: 0; right: 0; top: 15px; height: 4px; border-radius: 2px; background: #D8C9A8"></div>
+<div data-bind-style="fillStyle"></div>
+<div data-bind-style="removeMark"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; position: absolute; top: 30px; left: -22px; white-space: nowrap">removed</span></div>
+<div data-bind-style="deadlineMark"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; position: absolute; top: 30px; left: -24px; white-space: nowrap">deadline</span></div>
+</div>
+</div>
+</div>
+</section>
 
-    <section id="evidence" class="section" aria-labelledby="evidence-title">
-      <p class="eyebrow">What was observed</p>
-      <h2 id="evidence-title">Follow the evidence</h2>
-      <p class="section-copy">Pick a saved run to see what Alice received. The technical details show whether there was enough evidence for a formal verdict.</p>
-      <div class="panel report-panel">
-        <label for="saved-run">Saved run
-          <select id="saved-run" disabled></select>
-        </label>
-        <p id="evidence-status" class="note" role="status"></p>
-        <div id="saved-report"></div>
-      </div>
-    </section>
+<!-- FOLLOW THE EVIDENCE -->
+<section id="evidence" style="padding: 56px 0; border-top: 1px solid #D4BDB9; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #4A3F38">What was observed</span>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 40px; font-weight: 700">Follow the evidence</h2>
+<p style="margin: 0; max-width: 560px; color: #4A3F38; line-height: 1.55">Pick a saved run to see what Alice received. The technical details show whether there was enough evidence for a formal verdict.</p>
+</div>
+<div style="border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 18px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; max-width: 480px">Saved run
+<select disabled data-disabled="noRuns" data-change="pickRun" data-bind-value="runValue" style="padding: 12px; min-height: 44px; border-radius: 10px; border: 1.5px solid #191715; background: #FFFFFF; color: #191715; font-size: 14px; font-weight: 600; font-family: Inter, sans-serif">
+<template data-list="runs" data-item="r">
+<option data-bind-value="r.value">{{r.label}}</option>
+</template>
+</select>
+</label>
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+<span style="font-size: 22px; font-weight: 600">{{runHeading}}</span>
+<span style="font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #F1E8D5">{{runStatus}}</span>
+<span style="font-size: 14px; color: #4A3F38">{{runDescription}}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px">
+<div style="padding: 18px; border-radius: 12px; background: #F1E8D5; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600">Reopening the project (HTTP)</span>
+<span data-bind-style="httpChipStyle">{{httpChip}}</span>
+<span style="font-size: 14px; color: #4A3F38">{{httpBody}}</span>
+</div>
+<div style="padding: 18px; border-radius: 12px; background: #F1E8D5; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600">Receiving new updates (WebSocket)</span>
+<span data-bind-style="wsChipStyle">{{wsChip}}</span>
+<span style="font-size: 14px; color: #4A3F38">{{wsBody}}</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0; border-top: 2px solid #191715; padding-top: 0">
+<template data-list="runEvents" data-item="ev">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 0 14px 0 0; position: relative">
+<span data-bind-style="ev.dot"></span>
+<span style="font-weight: 600; margin-top: 14px">{{ev.title}}</span>
+<span style="font-size: 13px; color: #4A3F38; font-family: 'IBM Plex Mono', monospace">{{ev.detail}}</span>
+</div>
+</template>
+</div>
+<details style="border-top: 1px solid #D8C9A8; padding-top: 14px">
+<summary style="cursor: pointer; font-weight: 600; min-height: 32px">Show technical details</summary>
+<div style="margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<template data-list="tech" data-item="k">
+<div style="padding: 10px 12px; border-radius: 8px; background: #F1E8D5; display: flex; flex-direction: column; gap: 2px"><span style="color: #4A3F38; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em">{{k.k}}</span><span>{{k.v}}</span></div>
+</template>
+</div>
+</details>
+</div>
+</section>
 
-    <section id="team" class="section" aria-labelledby="team-title">
-      <p class="eyebrow">For organizations</p>
-      <h2 id="team-title">Verify that offboarding actually worked</h2>
-      <p class="section-copy">RevokeLab helps a team review whether a removed member can reopen a protected project or still receive private updates on a connection they already had.</p>
-      <div class="views">
-        <article class="panel">
-          <h3>What teams can review</h3>
-          <ul class="feature-list">
-            <li><strong>Access checks</strong><span>Review project permissions and the behavior of already-open connections separately.</span></li>
-            <li><strong>Experiment jobs</strong><span>Track completion, attempts, and the time allowed for access removal.</span></li>
-            <li><strong>Evidence and verdicts</strong><span>See which private update was observed, when it arrived, and whether there is enough evidence to reach a conclusion.</span></li>
-          </ul>
-        </article>
-        <article class="panel cloud" aria-labelledby="cloud-title">
-          <h3 id="cloud-title">Live cloud status</h3>
-          <p class="cloud-path">Render app <span aria-hidden="true">→</span> PostgreSQL <span aria-hidden="true">→</span> Report API</p>
-          <p id="cloud-status" class="note" role="status">Check whether the hosted reporting service can reach its database.</p>
-          <button id="check-cloud" type="button" class="secondary">Check live connection</button>
-          <p class="note">The demo runs on one Render instance. Multi-instance Redis and failure experiments are planned.</p>
-        </article>
-      </div>
-      <details class="panel live-panel">
-        <summary>Open a live report with a RevokeLab account</summary>
-        <p class="note">Sign in with your existing account and enter the ID of a run you can access. The public replay above works without an account.</p>
-        <form id="login-form" class="inline-form" method="post" action="/auth/login" autocomplete="on">
-          <label for="username">Username<input id="username" name="username" autocomplete="username" required></label>
-          <label for="password">Password<input id="password" name="password" type="password" autocomplete="current-password" required></label>
-          <button type="submit" class="secondary">Sign in</button>
-        </form>
-        <div id="signed-in" hidden>
-          <div class="actions">
-            <p id="account-label"></p>
-            <button id="logout" class="secondary" type="button">Sign out</button>
-          </div>
-          <form id="report-form" class="inline-form">
-            <label for="report-id">Run ID<input id="report-id" type="number" min="1" step="1" required></label>
-            <button type="submit" class="secondary">Open report</button>
-          </form>
-        </div>
-        <p id="live-status" class="note" role="status"></p>
-        <div id="live-report"></div>
-      </details>
-    </section>
-  </main>
-  <footer class="wrap footer">RevokeLab · Access removal verification</footer>
+<!-- FOUR PLACES -->
+<section id="gaps" style="padding: 56px 0; border-top: 1px solid #D4BDB9; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 600; color: #4A3F38">Where access hides</span>
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 40px; font-weight: 700; line-height: 1.1">Four places a removed user keeps access</h2>
+<p style="margin: 0; max-width: 560px; color: #4A3F38; line-height: 1.55">Pick a path to see how data can still reach Alice after removal.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 12px">
+<template data-list="places" data-item="pl">
+<button class="tilt" data-click="pl.pick" data-bind-aria-pressed="pl.on" data-bind-style="pl.style">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600">{{pl.n}}</span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 4px; text-align: left">
+<span style="font-size: 16px; font-weight: 600">{{pl.title}}</span>
+<span data-bind-style="pl.chipStyle">{{pl.chip}}</span>
+</span>
+</button>
+</template>
+</div>
+<div style="flex: 1 1 520px; border-radius: 20px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; overflow: hidden">
+<div class="scene-frame" style="height: 400px; display: flex; align-items: center; justify-content: center; perspective: 1600px; overflow: hidden">
+<div class="scene" style="position: relative; width: 480px; height: 360px; flex: none; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-36deg) translateY(20px); border-radius: 20px; background-color: #F1E8D5; background-image: linear-gradient(#E2D5BC 1px, transparent 1px), linear-gradient(90deg, #E2D5BC 1px, transparent 1px); background-size: 40px 40px; border: 1.5px solid #D8C9A8; box-shadow: 16px 16px 0 rgba(44,7,8,.18)">
+<template data-list="sceneLinks" data-item="ln"><div class="flow" data-bind-style="ln"></div></template>
+<template data-list="sceneNodes" data-item="nd">
+<div data-bind-style="nd.style">
+<div style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateZ(36deg) rotateX(-56deg)">
+<div style="position: absolute; bottom: 34px; left: -75px; width: 150px; display: flex; flex-direction: column; align-items: center; gap: 3px">
+<span data-bind-style="nd.tagStyle">{{nd.tag}}</span>
+<span style="padding: 5px 10px; border-radius: 8px; background: #191715; color: #FBF6EE; font-size: 12px; font-weight: 600; white-space: nowrap">{{nd.label}}</span>
+</div>
+</div>
+</div>
+</template>
+</div>
+</div>
+<div style="border-top: 1px solid #D4BDB9; padding: 22px 26px; display: flex; flex-direction: column; gap: 10px; background: #FBF6EE">
+<div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap"><span style="font-family: Fraunces, serif; font-size: 24px; font-weight: 700">{{placeTitle}}</span><span data-bind-style="placeChipStyle">{{placeChip}}</span></div>
+<span style="font-size: 15px; line-height: 1.55; color: #4A3F38">{{placeBody}}</span>
+<div style="display: flex; gap: 10px; align-items: baseline; font-size: 14px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; color: #7A1714; white-space: nowrap">REVOKELAB CHECKS</span><span>{{placeCheck}}</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW A TEST RUNS -->
+<section id="how" style="padding: 56px 0; border-top: 1px solid #D4BDB9; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
+<h2 style="margin: 0; font-family: Fraunces, serif; font-size: 40px; font-weight: 700">How a test runs</h2>
+<div style="display: flex; gap: 8px">
+<button data-click="prevStep" aria-label="Previous step" style="width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #191715; background: #FBF6EE; box-shadow: 3px 3px 0 #2C0708"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4L6 9l5 5" stroke="#191715" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button data-click="nextStep" aria-label="Next step" style="width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #191715; background: #FBF6EE; box-shadow: 3px 3px 0 #2C0708"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="#191715" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
+<div class="step-stairs" style="flex: 1 1 520px; display: flex; gap: 14px; align-items: flex-end; min-height: 280px; padding: 0 16px 16px 0">
+<template data-list="steps" data-item="st">
+<button class="tilt" data-click="st.pick" data-bind-aria-pressed="st.on" data-bind-style="st.style">
+<span style="font-family: Fraunces, serif; font-size: 34px; font-weight: 700">{{st.n}}</span>
+<span style="font-size: 14px; font-weight: 600; text-align: left">{{st.title}}</span>
+</button>
+</template>
+</div>
+<div style="flex: 1 1 340px; padding: 26px; border-radius: 16px; background: #FBF6EE; border: 1.5px solid #191715; box-shadow: 8px 8px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7A1714">STEP {{stepNo}} OF 4</span>
+<span style="font-family: Fraunces, serif; font-size: 26px; font-weight: 700">{{stepTitle}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A3F38">{{stepBody}}</span>
+<div style="padding: 12px 14px; border-radius: 10px; background: #F1E8D5; font-family: 'IBM Plex Mono', monospace; font-size: 13px">{{stepLog}}</div>
+<div style="display: flex; gap: 6px">
+<template data-list="stepDots" data-item="sd"><span data-bind-style="sd"></span></template>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STATUS + REPORT -->
+<section style="padding: 56px 0 64px; border-top: 1px solid #D4BDB9; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 380px; padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 10px"><span class="ping" style="width: 10px; height: 10px; border-radius: 50%; background: #6E6C37"></span><span style="font-size: 20px; font-weight: 600">Live cloud status</span></div>
+<div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
+<span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">Render app</span><span>→</span><span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">PostgreSQL</span><span>→</span><span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">Report API</span>
+</div>
+<span style="font-size: 14px; color: #4A3F38">Checks whether the hosted reporting service can reach its database.</span>
+<button id="check-cloud" type="button" style="align-self: flex-start; padding: 12px 18px; min-height: 44px; border-radius: 10px; background: #F1E8D5; color: #191715; border: 1.5px solid #191715; font-size: 15px; font-weight: 600">Check live connection</button>
+<span style="font-size: 12px; color: #4A3F38">One Render instance today. Multi-instance Redis and failure tests are planned.</span>
+<span id="cloud-status" role="status"></span>
+</div>
+<form id="report" method="post" style="flex: 1 1 380px; padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 20px; font-weight: 600">Open a live report</span>
+<span style="font-size: 14px; color: #4A3F38">Sign in and enter the ID of a run you can access. The demo above works without an account.</span>
+<div id="credentials" style="display: flex; gap: 10px; flex-wrap: wrap">
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Username<input type="text" name="username" id="username" autocomplete="username" required style="padding: 11px 12px; border-radius: 8px; border: 1px solid #B7A98A; background: #FFFFFF; color: #191715; font-size: 14px"></label>
+<label style="flex: 1 1 140px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Password<input type="password" name="password" id="password" autocomplete="current-password" required style="padding: 11px 12px; border-radius: 8px; border: 1px solid #B7A98A; background: #FFFFFF; color: #191715; font-size: 14px"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600">Run ID<input type="number" id="report-id" min="1" step="1" inputmode="numeric" required style="padding: 11px 12px; border-radius: 8px; border: 1px solid #B7A98A; background: #FFFFFF; color: #191715; font-size: 14px; font-family: 'IBM Plex Mono', monospace"></label>
+<button id="open-report" type="submit" disabled style="align-self: flex-start; padding: 12px 20px; min-height: 44px; border-radius: 10px; background: #2C0708; color: #FBF6EE; border: none; font-size: 15px; font-weight: 600">Sign in and open report</button>
+<div id="account" hidden><span id="account-label"></span> <button id="logout" class="secondary" type="button">Sign out</button></div>
+<span id="live-status" role="status"></span>
+<div id="live-report"></div>
+</form>
+</section>
+</main>
+
+<footer style="background: #FBF6EE; border-top: 1px solid #D4BDB9">
+<div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #4A3F38">
+<span style="font-family: Fraunces, serif; color: #191715; font-size: 16px; font-weight: 700">RevokeLab</span>
+<span>Access-revocation testing for SaaS teams</span>
+</div>
+</footer>
+</div>
 </body>
 </html>
