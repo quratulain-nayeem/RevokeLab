@@ -16,6 +16,11 @@ const verdictLabels = { fail: "Failed", pass: "Passed", inconclusive: "Inconclus
 const jobLabels = { queued: "Queued", running: "Running", succeeded: "Completed", failed: "Execution failed" };
 let archivedRuns = [];
 
+function verdictText(verdict, reason) {
+  const label = verdictLabels[verdict] ?? "Unavailable";
+  return verdict === "inconclusive" && reason ? label + " (" + reason + ")" : label;
+}
+
 function element(tag, text, className) {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -167,7 +172,7 @@ function showReport(target, run, source) {
       detail = report.websocket.observed_type != null ? websocketObservation.label : httpObservation.label;
     }
     if (step.step === "verdict") {
-      detail = report.verdict === "inconclusive" ? "More evidence needed" : verdictLabels[report.verdict];
+      detail = verdictText(step.verdict ?? report.verdict, step.reason ?? report.reason);
     }
     if (step.recorded === false) detail = "Not confirmed by the evidence";
     item.append(element("strong", name), element("span", detail));
@@ -181,9 +186,9 @@ function showReport(target, run, source) {
   const httpControl = report.http.control_confirmed ? "Confirmed" : "Not confirmed";
   const wsControl = report.websocket.control_confirmed ? "Confirmed" : "Not confirmed";
   addFacts(advanced, [
-    ["Overall verdict", verdictLabels[report.verdict]],
-    ["HTTP verdict", verdictLabels[report.http.verdict]],
-    ["WebSocket verdict", verdictLabels[report.websocket.verdict]],
+    ["Overall verdict", verdictText(report.verdict, report.reason)],
+    ["HTTP verdict", verdictText(report.http.verdict, report.http.reason)],
+    ["WebSocket verdict", verdictText(report.websocket.verdict, report.websocket.reason)],
     ["Allowed time", run.cutoff_seconds + " seconds"],
     ["Attempts", run.attempt_count],
     ["Completed at", timestamp(run.completed_at)],
