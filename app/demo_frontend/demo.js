@@ -40,7 +40,7 @@ function channelObservation(channel, protocol) {
       tone: "good",
       detail: channel.control_confirmed
         ? "Alice was denied, and an authorized account received the same test update."
-        : "Alice was denied. This run didn’t verify that an authorized account still received the update.",
+        : "Alice was denied.",
     };
   }
   const recorded = isHttp ? channel.status_code != null : channel.observed_type != null;
