@@ -14,7 +14,7 @@
 <div style="background: #ECD8D6; color: #191715; font-family: Inter, system-ui, sans-serif; min-height: 100vh; overflow-x: hidden">
 
 <header style="background: #FBF6EE; border-bottom: 1px solid #D4BDB9">
-<nav style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<nav class="page-width" style="padding-block: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none">
 <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" stroke="#191715" stroke-width="2"></rect><path d="M9 9l10 10M19 9L9 19" stroke="#7A1714" stroke-width="2.4" stroke-linecap="round"></path></svg>
 <span style="font-family: Fraunces, serif; font-size: 22px; font-weight: 700">RevokeLab</span>
@@ -29,20 +29,20 @@
 </nav>
 </header>
 
-<main id="top" style="max-width: 1200px; margin: 0 auto; padding: 0 32px">
+<main id="top" class="page-width">
 
 <!-- HERO -->
-<section style="padding: 48px 0 16px; display: flex; flex-wrap: wrap; gap: 32px; align-items: center">
-<div style="flex: 1 1 500px; display: flex; flex-direction: column; gap: 18px">
+<section class="hero" style="padding: 48px 0 16px">
+<div style="display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7A1714">Access-revocation testing for SaaS teams</p>
-<h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; font-size: 60px; line-height: 1.02; letter-spacing: -0.02em">What happens when you remove someone's access?</h1>
+<h1 style="margin: 0; font-family: Fraunces, serif; font-weight: 700; line-height: 1.02; letter-spacing: -0.02em">What happens when you remove someone's access?</h1>
 <p style="margin: 0; max-width: 500px; font-size: 18px; line-height: 1.55; color: #4A3F38">RevokeLab tests whether removed users can reopen a project or still receive updates, and backs each result with evidence.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
 <a href="#replay" style="padding: 14px 22px; border-radius: 12px; background: #7A1714; color: #FBF6EE; text-decoration: none; font-weight: 600; box-shadow: 5px 5px 0 #2C0708">Try the demo</a>
 <a href="#how" style="padding: 14px 22px; border-radius: 12px; border: 1.5px solid #191715; text-decoration: none; font-weight: 600">How it works</a>
 </div>
 </div>
-<div style="flex: 1 1 400px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 8px">
 <div class="hero-figure" style="height: 420px; width: 100%; display: flex; justify-content: center; align-items: center; perspective: 1400px">
 <div class="float" style="display: flex; align-items: center; justify-content: center">
 <div class="stack" tabindex="0" role="img" aria-label="Example: removal takes effect at the database and HTTP API while a cache and an open connection still show access" style="position: relative; width: 240px; height: 240px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg)">
@@ -64,9 +64,9 @@
 
 <!-- REPLAY -->
 <section id="replay" style="padding: 40px 0 56px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<div class="paired-cards">
 <!-- Admin -->
-<div style="flex: 1 1 380px; border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 16px">
+<div style="border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 16px">
 <span style="font-size: 13px; font-weight: 600; color: #4A3F38">Your view</span>
 <h2 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">Manage Project Red</h2>
 <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #F1E8D5; border: 1px solid #D8C9A8">
@@ -86,7 +86,7 @@
 </div>
 
 <!-- User -->
-<div style="flex: 1 1 380px; position: relative; border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; border-radius: 16px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; padding: 26px; display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 13px; font-weight: 600; color: #4A3F38">Alice's view</span>
 <h2 style="margin: 0; font-size: 30px; font-weight: 600; letter-spacing: -0.01em">Private project</h2>
 <div style="display: flex; flex-direction: column; gap: 10px; min-height: 150px">
@@ -154,7 +154,7 @@
 </section>
 
 <!-- FOLLOW THE EVIDENCE -->
-<section id="evidence" style="padding: 56px 0; border-top: 1px solid #D4BDB9; display: flex; flex-direction: column; gap: 24px">
+<section id="evidence" style="padding: 56px 0; border-top: 1px solid #D4BDB9">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <span style="font-size: 13px; font-weight: 600; color: #4A3F38">What was observed</span>
 <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 40px; font-weight: 700">Follow the evidence</h2>
@@ -212,8 +212,8 @@
 <h2 style="margin: 0; font-family: Fraunces, serif; font-size: 40px; font-weight: 700; line-height: 1.1">Four places a removed user keeps access</h2>
 <p style="margin: 0; max-width: 560px; color: #4A3F38; line-height: 1.55">Pick a path to see how data can still reach Alice after removal.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
-<div style="flex: 0 1 340px; display: flex; flex-direction: column; gap: 12px">
+<div class="paths-layout">
+<div class="path-cards">
 <template data-list="places" data-item="pl">
 <button class="tilt" data-click="pl.pick" data-bind-aria-pressed="pl.on" data-bind-style="pl.style">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600">{{pl.n}}</span>
@@ -224,7 +224,7 @@
 </button>
 </template>
 </div>
-<div style="flex: 1 1 520px; border-radius: 20px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; overflow: hidden">
+<div style="border-radius: 20px; background: #FBF6EE; border: 1px solid #D4BDB9; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; overflow: hidden">
 <div class="scene-frame" style="height: 400px; display: flex; align-items: center; justify-content: center; perspective: 1600px; overflow: hidden">
 <div class="scene" style="position: relative; width: 480px; height: 360px; flex: none; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-36deg) translateY(20px); border-radius: 20px; background-color: #F1E8D5; background-image: linear-gradient(#E2D5BC 1px, transparent 1px), linear-gradient(90deg, #E2D5BC 1px, transparent 1px); background-size: 40px 40px; border: 1.5px solid #D8C9A8; box-shadow: 16px 16px 0 rgba(44,7,8,.18)">
 <template data-list="sceneLinks" data-item="ln"><div class="flow" data-bind-style="ln"></div></template>
@@ -258,8 +258,8 @@
 <button data-click="nextStep" aria-label="Next step" style="width: 48px; height: 48px; border-radius: 12px; border: 1.5px solid #191715; background: #FBF6EE; box-shadow: 3px 3px 0 #2C0708"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="#191715" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end">
-<div class="step-stairs" style="flex: 1 1 520px; display: flex; gap: 14px; align-items: flex-end; min-height: 280px; padding: 0 16px 16px 0">
+<div class="steps-layout">
+<div class="step-stairs" style="display: flex; gap: 14px; align-items: flex-end; min-height: 280px; padding: 0 16px 16px 0">
 <template data-list="steps" data-item="st">
 <button class="tilt" data-click="st.pick" data-bind-aria-pressed="st.on" data-bind-style="st.style">
 <span style="font-family: Fraunces, serif; font-size: 34px; font-weight: 700">{{st.n}}</span>
@@ -267,7 +267,7 @@
 </button>
 </template>
 </div>
-<div style="flex: 1 1 340px; padding: 26px; border-radius: 16px; background: #FBF6EE; border: 1.5px solid #191715; box-shadow: 8px 8px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 26px; border-radius: 16px; background: #FBF6EE; border: 1.5px solid #191715; box-shadow: 8px 8px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #7A1714">STEP {{stepNo}} OF 4</span>
 <span style="font-family: Fraunces, serif; font-size: 26px; font-weight: 700">{{stepTitle}}</span>
 <span style="font-size: 15px; line-height: 1.55; color: #4A3F38">{{stepBody}}</span>
@@ -280,8 +280,8 @@
 </section>
 
 <!-- STATUS + REPORT -->
-<section style="padding: 56px 0 64px; border-top: 1px solid #D4BDB9; display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 1 1 380px; padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 14px">
+<section class="paired-cards" style="padding: 56px 0 64px; border-top: 1px solid #D4BDB9">
+<div style="padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 10px"><span class="ping" style="width: 10px; height: 10px; border-radius: 50%; background: #6E6C37"></span><span style="font-size: 20px; font-weight: 600">Live cloud status</span></div>
 <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px">
 <span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">Render app</span><span>→</span><span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">PostgreSQL</span><span>→</span><span style="padding: 7px 11px; border: 1px solid #D8C9A8; background: #F1E8D5; border-radius: 8px">Report API</span>
@@ -291,7 +291,7 @@
 <span style="font-size: 12px; color: #4A3F38">One Render instance today. Multi-instance Redis and failure tests are planned.</span>
 <span id="cloud-status" role="status"></span>
 </div>
-<form id="report" method="post" style="flex: 1 1 380px; padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
+<form id="report" method="post" style="padding: 26px; border-radius: 16px; border: 1px solid #D4BDB9; background: #FBF6EE; box-shadow: 6px 6px 0 #2C0708; display: flex; flex-direction: column; gap: 12px">
 <span style="font-size: 20px; font-weight: 600">Open a live report</span>
 <span style="font-size: 14px; color: #4A3F38">Sign in and enter the ID of a run you can access. The demo above works without an account.</span>
 <div id="credentials" style="display: flex; gap: 10px; flex-wrap: wrap">
@@ -308,9 +308,15 @@
 </main>
 
 <footer style="background: #FBF6EE; border-top: 1px solid #D4BDB9">
-<div style="max-width: 1200px; margin: 0 auto; padding: 22px 32px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #4A3F38">
+<div class="page-width footer-content">
+<div class="footer-brand">
 <span style="font-family: Fraunces, serif; color: #191715; font-size: 16px; font-weight: 700">RevokeLab</span>
 <span>Access-revocation testing for SaaS teams</span>
+</div>
+<a class="github-link" href="https://github.com/quratulain-nayeem/RevokeLab" aria-label="RevokeLab on GitHub">
+<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.7 2.62 1.21 3.26.93.1-.72.39-1.21.71-1.49-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.09 1.15a10.7 10.7 0 0 1 5.63 0c2.15-1.45 3.09-1.15 3.09-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.33-2.63 5.28-5.14 5.56.4.35.76 1.03.76 2.08v3.09c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>
+<span>GitHub</span>
+</a>
 </div>
 </footer>
 </div>
