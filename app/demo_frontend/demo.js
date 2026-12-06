@@ -9,7 +9,7 @@ const steps = {
   access_removed: "Access removed",
   deadline_reached: "Allowed time ended",
   evidence_observed: "Outcome observed",
-  verdict: "Evidence verdict",
+  verdict: "Evidence review",
   access_restored: "Access restored",
 };
 const verdictLabels = { fail: "Failed", pass: "Passed", inconclusive: "Inconclusive" };
@@ -23,15 +23,43 @@ function element(tag, text, className) {
   return node;
 }
 
-function badge(verdict) {
-  const tone = verdict === "fail" ? " bad" : verdict === "pass" ? " good" : "";
-  return element("span", verdictLabels[verdict] ?? "Inconclusive", "badge" + tone);
+function channelObservation(channel, protocol) {
+  const isHttp = protocol === "http";
+  if (channel.message_code_matches) {
+    return {
+      label: "Access persisted",
+      tone: "bad",
+      detail: isHttp
+        ? "Alice could still reopen the project and read the exact test update after the deadline."
+        : "Alice received the exact private update after the deadline.",
+    };
+  }
+  if (channel.observed_type === "access_revoked" || channel.status_code === 403) {
+    return {
+      label: "Access blocked (observed)",
+      tone: "good",
+      detail: channel.control_confirmed
+        ? "Alice was denied, and an authorized account received the same test update."
+        : "Alice was denied. This run didn’t verify that an authorized account still received the update.",
+    };
+  }
+  const recorded = isHttp ? channel.status_code != null : channel.observed_type != null;
+  if (recorded) {
+    return {
+      label: "Outcome unverified",
+      detail: "The recorded response didn’t confirm a denial or match the test update.",
+    };
+  }
+  return {
+    label: "Not recorded in this run",
+    detail: isHttp
+      ? "This run has no HTTP observation. The demo shows a separate manual HTTP check."
+      : "This run has no WebSocket observation.",
+  };
 }
 
-function observedUpdate(channel) {
-  if (channel.message_code_matches) return "Alice still received a new private update.";
-  if (channel.observed_type === "access_revoked") return "The app sent Alice an access-denied response.";
-  return "This run didn’t establish whether Alice received a new update.";
+function observationBadge(observation) {
+  return element("span", observation.label, observation.tone ? "badge " + observation.tone : "badge");
 }
 
 function timestamp(value) {
@@ -56,15 +84,12 @@ function refreshComparison() {
   const matches = archivedRuns.filter((run) => run.cutoff_seconds === cutoff);
   const cards = matches.map((run) => {
     const card = element("article", undefined, "panel comparison");
-    const verdict = run.report.websocket;
+    const observation = channelObservation(run.report.websocket, "websocket");
     card.append(
       element("h3", descriptions[run.authorization_mode]),
-      element("p", observedUpdate(verdict)),
-      badge(verdict.verdict),
+      observationBadge(observation),
+      element("p", observation.detail),
     );
-    if (verdict.verdict === "inconclusive") {
-      card.append(element("p", "The run lacks enough control evidence for a confirmed pass.", "note"));
-    }
     const view = element("button", "View run " + run.id, "secondary");
     view.type = "button";
     view.addEventListener("click", () => {
@@ -121,12 +146,14 @@ function showReport(target, run, source) {
   }
 
   const verdicts = element("div", undefined, "report-verdicts");
-  for (const [label, result] of [
-    ["Reopening the project (HTTP)", report.http],
-    ["Receiving new updates (WebSocket)", report.websocket],
+  const httpObservation = channelObservation(report.http, "http");
+  const websocketObservation = channelObservation(report.websocket, "websocket");
+  for (const [label, observation] of [
+    ["Reopening the project (HTTP)", httpObservation],
+    ["Receiving new updates (WebSocket)", websocketObservation],
   ]) {
-    const item = element("p", label);
-    item.append(element("br"), badge(result.verdict));
+    const item = element("div", undefined, "channel-summary");
+    item.append(element("strong", label), observationBadge(observation), element("p", observation.detail, "note"));
     verdicts.append(item);
   }
   view.append(verdicts);
@@ -136,8 +163,12 @@ function showReport(target, run, source) {
     const item = element("li");
     const name = steps[step.step] ?? step.step;
     let detail = timestamp(step.occurred_at);
-    if (step.step === "evidence_observed") detail = observedUpdate(report.websocket);
-    if (step.step === "verdict") detail = verdictLabels[report.verdict] ?? "Inconclusive";
+    if (step.step === "evidence_observed") {
+      detail = report.websocket.observed_type != null ? websocketObservation.label : httpObservation.label;
+    }
+    if (step.step === "verdict") {
+      detail = report.verdict === "inconclusive" ? "More evidence needed" : verdictLabels[report.verdict];
+    }
     if (step.recorded === false) detail = "Not confirmed by the evidence";
     item.append(element("strong", name), element("span", detail));
     timeline.append(item);
@@ -150,6 +181,9 @@ function showReport(target, run, source) {
   const httpControl = report.http.control_confirmed ? "Confirmed" : "Not confirmed";
   const wsControl = report.websocket.control_confirmed ? "Confirmed" : "Not confirmed";
   addFacts(advanced, [
+    ["Overall verdict", verdictLabels[report.verdict]],
+    ["HTTP verdict", verdictLabels[report.http.verdict]],
+    ["WebSocket verdict", verdictLabels[report.websocket.verdict]],
     ["Allowed time", run.cutoff_seconds + " seconds"],
     ["Attempts", run.attempt_count],
     ["Completed at", timestamp(run.completed_at)],
